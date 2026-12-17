@@ -21,7 +21,10 @@ function categoryLabel(id: string): string {
 
 function TypeBadge({ project }: { project: Project }) {
   return (
-    <Chip tone={project.type === "sample" ? "highlight" : "cyan"}>
+    <Chip
+      tone={project.type === "sample" ? "highlight" : "cyan"}
+      className="bg-background/85 backdrop-blur-sm"
+    >
       {projectTypeLabels[project.type]}
     </Chip>
   );

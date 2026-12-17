@@ -28,3 +28,12 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Editable portfolio copy lives in `src/data/*.ts` (site, skills, services, projects, tools, education); section components in `src/components/site/` only render it. Why: the owner updates content without touching layout.
+- Owner-managed content (contact details, photo, resume, certificates, project files, contact messages) lives in Lovable Cloud and is edited at `/admin`. Why: these change without a code edit.
+- The site owner is the single `admin` row in `user_roles`, claimed once via `claim_owner()`; every write policy checks `has_role`. Why: one-owner site with no hard-coded account.
+- The `portfolio` file bucket is private; public pages link files through `/api/public/file/$` (`fileUrl()` in `src/lib/portfolio.ts`), which only serves the allowed folders. Why: public buckets are blocked in this workspace.
+- Contact form submits through `submitContactMessage` (stores first, then `notifyOwner`); entries that trip the hidden field or minimum fill time are stored flagged and not emailed.
+- Modal and filter state on `/` lives in search params (`service`, `project`, `category`).
