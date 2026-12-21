@@ -15,6 +15,13 @@
       "when": 1797403498803,
       "tag": "0001_contact_messages_spam_flag",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797835819191,
+      "tag": "0002_restrict_site_profile_read",
+      "breakpoints": true
     }
   ]
 }

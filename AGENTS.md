@@ -37,3 +37,4 @@ use the editor.
 - The `portfolio` file bucket is private; public pages link files through `/api/public/file/$` (`fileUrl()` in `src/lib/portfolio.ts`), which only serves the allowed folders. Why: public buckets are blocked in this workspace.
 - Contact form submits through `submitContactMessage` (stores first, then `notifyOwner`); entries that trip the hidden field or minimum fill time are stored flagged and not emailed.
 - Modal and filter state on `/` lives in search params (`service`, `project`, `category`).
+- `site_profile` is readable only by the owner; the public page gets it from `getPortfolioData`, which reads fixed columns with the server admin client. Why: no direct public data-API access to contact details.

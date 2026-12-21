@@ -7,8 +7,11 @@ import { createPublicClient } from "./supabase-public.server";
 export const getPortfolioData = createServerFn({ method: "GET" }).handler(
   async (): Promise<PortfolioData> => {
     const supabase = createPublicClient();
+    // Contact details are not readable through the public data API: only this server read
+    // hands the listed columns to the page.
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const [profile, certificates, projectAssets] = await Promise.all([
-      supabase
+      supabaseAdmin
         .from("site_profile")
         .select(
           "email, phone, linkedin_url, instagram_url, facebook_url, github_url, other_links, photo_path, resume_path, resume_file_name, updated_at",
